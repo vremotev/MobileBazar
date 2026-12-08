@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             xmlns:models="clr-namespace:MobileBazar.Models"
+             xmlns:controls="clr-namespace:MobileBazar.Controls"
+             x:Class="MobileBazar.Views.MobileListingPage"
+             x:DataType="vm:MobileListingViewModel"
+             Title="Mobiles">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+        <!-- Search Bar -->
+        <Border Grid.Row="0" Style="{StaticResource InputBorder}">
+            <SearchBar Placeholder="Search by name, brand, or processor..."
+                       Text="{Binding SearchText}"
+                       TextColor="{StaticResource TextPrimary}"
+                       PlaceholderColor="{StaticResource TextMuted}" />
+        </Border>
+
+        <!-- Brand Filter Chips -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding BrandFilters}"
+                        ItemsLayout="HorizontalList"
+                        HeightRequest="40"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Border BackgroundColor="{StaticResource SurfaceBackground}"
+                            Stroke="{StaticResource BorderSubtle}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="14,6"
+                            Margin="0,0,8,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MobileListingViewModel}}, Path=SelectBrandFilterCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding .}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryNavy}"
+                               VerticalOptions="Center" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Sort & 5G Filter Bar -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" VerticalOptions="Center">
+            <Picker Title="Sort by"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSort}"
+                    TextColor="{StaticResource PrimaryNavy}"
+                    FontSize="13" />
+            <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding Only5G}" Color="{StaticResource AccentOrange}" />
+                <Label Text="5G Only" FontSize="13" TextColor="{StaticResource PrimaryNavy}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Button Grid.Column="2"
+                    Text="Reset"
+                    FontSize="12"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource AccentOrange}"
+                    Command="{Binding ClearFiltersCommand}" />
+        </Grid>
+
+        <!-- 2-Column Smartphone Grid -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Mobiles}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="4" VerticalItemSpacing="4" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MobilePhone">
+                    <controls:MobileCardView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="24">
+                    <Label Text="No smartphones found" Style="{StaticResource HeadingMedium}" HorizontalOptions="Center" />
+                    <Label Text="Try clearing your filters or searching another brand."
+                           Style="{StaticResource BodyText}"
+                           HorizontalTextAlignment="Center" />
+                    <Button Text="Clear Filters"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding ClearFiltersCommand}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="3"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource AccentOrange}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

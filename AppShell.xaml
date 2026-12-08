@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MobileBazar.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MobileBazar.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Mobile Bazar">
+
+    <ShellContent
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Shell.NavBarIsVisible="False" />
+
+    <TabBar Route="MainTabs">
+        <ShellContent
+            Title="Home"
+            Route="HomePage"
+            ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent
+            Title="Mobiles"
+            Route="MobileListingPage"
+            ContentTemplate="{DataTemplate views:MobileListingPage}" />
+        <ShellContent
+            Title="Compare"
+            Route="ComparePage"
+            ContentTemplate="{DataTemplate views:ComparePage}" />
+        <ShellContent
+            Title="Wishlist"
+            Route="WishlistPage"
+            ContentTemplate="{DataTemplate views:WishlistPage}" />
+        <ShellContent
+            Title="Profile"
+            Route="ProfilePage"
+            ContentTemplate="{DataTemplate views:ProfilePage}" />
+    </TabBar>
+
+</Shell>

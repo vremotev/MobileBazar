@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             x:Class="MobileBazar.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,24" Spacing="20" VerticalOptions="Center">
+            <!-- Brand Header -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,12">
+                <Border BackgroundColor="{StaticResource PrimaryNavy}"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="72"
+                        HeightRequest="72"
+                        HorizontalOptions="Center">
+                    <Label Text="MB"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentOrange}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                <Label Text="Mobile Bazar"
+                       Style="{StaticResource HeadingLarge}"
+                       HorizontalOptions="Center" />
+                <Label Text="Sign in to explore latest smartphones"
+                       Style="{StaticResource BodyText}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Email -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Email Address" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="you@example.com"
+                           Keyboard="Email"
+                           Text="{Binding Email}"
+                           TextColor="{StaticResource TextPrimary}"
+                           PlaceholderColor="{StaticResource TextMuted}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Password -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="Enter your password"
+                           IsPassword="True"
+                           Text="{Binding Password}"
+                           TextColor="{StaticResource TextPrimary}"
+                           PlaceholderColor="{StaticResource TextMuted}" />
+                </Border>
+                <Label Text="Forgot Password?"
+                       TextColor="{StaticResource AccentOrange}"
+                       FontAttributes="Bold"
+                       FontSize="13"
+                       HorizontalOptions="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToForgotPasswordCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+
+            <!-- Error Message -->
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="{StaticResource DangerRed}"
+                   FontSize="13"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                   HorizontalOptions="Center" />
+
+            <!-- Sign In Button -->
+            <Button Text="Sign In"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource AccentOrange}"
+                               HorizontalOptions="Center" />
+
+            <!-- Register Link -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,8,0,0">
+                <Label Text="Don't have an account?" Style="{StaticResource BodyText}" />
+                <Label Text="Create Account"
+                       TextColor="{StaticResource AccentOrange}"
+                       FontAttributes="Bold"
+                       FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToRegisterCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

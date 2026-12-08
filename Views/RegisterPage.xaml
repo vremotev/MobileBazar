@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             x:Class="MobileBazar.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             Title="Create Account">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="Join Mobile Bazar" Style="{StaticResource HeadingLarge}" />
+            <Label Text="Create an account to save your wishlist and compare phones." Style="{StaticResource BodyText}" />
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Full Name" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="John Doe" Text="{Binding FullName}" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Email Address" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="you@example.com" Keyboard="Email" Text="{Binding Email}" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Phone Number" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="+1 234 567 8900" Keyboard="Telephone" Text="{Binding PhoneNumber}" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="Minimum 6 characters" IsPassword="True" Text="{Binding Password}" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Confirm Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Placeholder="Re-enter password" IsPassword="True" Text="{Binding ConfirmPassword}" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="{StaticResource DangerRed}"
+                   FontSize="13"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+            <Button Text="Create Account"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding RegisterCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource AccentOrange}"
+                               HorizontalOptions="Center" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label Text="Already have an account?" Style="{StaticResource BodyText}" />
+                <Label Text="Sign In" TextColor="{StaticResource AccentOrange}" FontAttributes="Bold" FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

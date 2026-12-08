@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             x:Class="MobileBazar.Views.MobileDetailsPage"
+             x:DataType="vm:MobileDetailsViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="16">
+                <!-- Gallery Carousel -->
+                <Border Style="{StaticResource CardBorder}" Padding="12">
+                    <VerticalStackLayout Spacing="8">
+                        <CarouselView ItemsSource="{Binding Mobile.GalleryImages}"
+                                      HeightRequest="240"
+                                      IndicatorView="GalleryIndicator">
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Image Source="{Binding .}" Aspect="AspectFit" HeightRequest="220" />
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+                        <IndicatorView x:Name="GalleryIndicator"
+                                       IndicatorColor="{StaticResource BorderSubtle}"
+                                       SelectedIndicatorColor="{StaticResource AccentOrange}"
+                                       HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Title, Brand, Rating -->
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Mobile.Brand}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AccentOrange}" />
+                        <HorizontalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="★" TextColor="{StaticResource StarGold}" FontSize="14" />
+                            <Label Text="{Binding Mobile.Rating, StringFormat='{0:F1}'}"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource PrimaryNavy}" />
+                            <Label Text="{Binding Mobile.ReviewCount, StringFormat='({0} reviews)'}"
+                                   Style="{StaticResource MutedText}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <Label Text="{Binding Mobile.Name}" Style="{StaticResource HeadingLarge}" />
+
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Label Text="{Binding Mobile.FormattedPrice}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AccentOrange}" />
+                        <Label Text="{Binding Mobile.FormattedOriginalPrice}"
+                               FontSize="16"
+                               TextColor="{StaticResource TextMuted}"
+                               TextDecorations="Strikethrough"
+                               VerticalOptions="Center"
+                               IsVisible="{Binding Mobile.HasDiscount}" />
+                        <Border BackgroundColor="{StaticResource AccentOrangeLight}"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,3"
+                                IsVisible="{Binding Mobile.HasDiscount}">
+                            <Label Text="{Binding Mobile.DiscountBadge}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentOrange}" />
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding Mobile.Description}" Style="{StaticResource BodyText}" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+
+                <!-- Action Feedback -->
+                <Label Text="{Binding ActionFeedback}"
+                       TextColor="{StaticResource SuccessGreen}"
+                       FontAttributes="Bold"
+                       FontSize="13"
+                       IsVisible="{Binding ActionFeedback, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                <!-- Quick Highlights -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Style="{StaticResource CardBorder}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="RAM &amp; Storage" Style="{StaticResource MutedText}" />
+                            <Label Text="{Binding Mobile.SpecsSummary}" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Network" Style="{StaticResource MutedText}" />
+                            <Label Text="{Binding Mobile.NetworkSupport}" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Full Technical Specifications -->
+                <Label Text="Technical Specifications" Style="{StaticResource HeadingMedium}" />
+
+                <Border Style="{StaticResource CardBorder}" Padding="14">
+                    <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="12" ColumnSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Display" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Mobile.DisplaySize}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Resolution" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Mobile.DisplayResolution}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Processor" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Mobile.Processor}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Rear Camera" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Mobile.RearCamera}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Front Camera" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding Mobile.FrontCamera}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="5" Grid.Column="0" Text="Battery" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding Mobile.BatteryCapacity}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="6" Grid.Column="0" Text="OS" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="6" Grid.Column="1" Text="{Binding Mobile.OperatingSystem}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+
+                        <Label Grid.Row="7" Grid.Column="0" Text="Colors" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" FontSize="13" />
+                        <Label Grid.Row="7" Grid.Column="1" Text="{Binding Mobile.ColorsSummary}" TextColor="{StaticResource PrimaryNavy}" FontSize="13" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Action Bar -->
+        <Border Grid.Row="1"
+                BackgroundColor="{StaticResource PageBackground}"
+                Stroke="{StaticResource BorderSubtle}"
+                StrokeThickness="1"
+                Padding="16,12">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="{Binding WishlistButtonText}"
+                        Style="{StaticResource OutlineButton}"
+                        Command="{Binding ToggleWishlistCommand}" />
+                <Button Grid.Column="1"
+                        Text="{Binding CompareButtonText}"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding ToggleCompareCommand}" />
+            </Grid>
+        </Border>
+
+        <ActivityIndicator Grid.Row="0"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource AccentOrange}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

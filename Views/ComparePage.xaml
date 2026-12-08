@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             xmlns:models="clr-namespace:MobileBazar.Models"
+             x:Class="MobileBazar.Views.ComparePage"
+             x:DataType="vm:CompareViewModel"
+             Title="Compare Mobiles">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="14">
+        <!-- Add Mobile Picker -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                <Picker Title="Select smartphone to compare..."
+                        ItemsSource="{Binding AvailableMobiles}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedMobileToAdd}"
+                        TextColor="{StaticResource PrimaryNavy}" />
+                <Button Grid.Column="1"
+                        Text="Add"
+                        BackgroundColor="{StaticResource AccentOrange}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="38"
+                        Command="{Binding AddSelectedMobileCommand}" />
+                <Button Grid.Column="2"
+                        Text="Clear"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource DangerRed}"
+                        Command="{Binding ClearAllCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Horizontal Comparison Cards -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding ComparedMobiles}"
+                        ItemsLayout="HorizontalList"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MobilePhone">
+                    <Border Style="{StaticResource CardBorder}" WidthRequest="220" Margin="0,0,12,0">
+                        <ScrollView>
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Brand}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentOrange}" />
+                                    <Label Grid.Column="1" Text="✕" FontSize="14" TextColor="{StaticResource DangerRed}" Padding="4">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CompareViewModel}}, Path=RemoveMobileCommand}"
+                                                                  CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+
+                                <Image Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="120" />
+                                <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" MaxLines="2" />
+                                <Label Text="{Binding FormattedPrice}" Style="{StaticResource PriceText}" FontSize="17" />
+
+                                <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Processor" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding Processor}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="RAM &amp; Storage" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding SpecsSummary}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Display" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding DisplaySize}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Rear Camera" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding RearCamera}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Front Camera" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding FrontCamera}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Battery" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding BatteryCapacity}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Network" Style="{StaticResource MutedText}" />
+                                    <Label Text="{Binding NetworkSupport}" FontSize="12" TextColor="{StaticResource PrimaryNavy}" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </ScrollView>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="24">
+                    <Label Text="Compare Smartphones" Style="{StaticResource HeadingMedium}" HorizontalOptions="Center" />
+                    <Label Text="Select two or more smartphones above (or from Mobile Details) to compare specs side by side."
+                           Style="{StaticResource BodyText}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

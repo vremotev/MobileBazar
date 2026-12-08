@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             xmlns:models="clr-namespace:MobileBazar.Models"
+             x:Class="MobileBazar.Views.WishlistPage"
+             x:DataType="vm:WishlistViewModel"
+             Title="Wishlist">
+
+    <Grid Padding="16">
+        <CollectionView ItemsSource="{Binding WishlistMobiles}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MobilePhone">
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WishlistViewModel}}, Path=OpenDetailsCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="84,*,Auto" ColumnSpacing="12">
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="84" WidthRequest="84" />
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                <Label Text="{Binding Brand}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                                <Label Text="{Binding SpecsSummary}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding FormattedPrice}" Style="{StaticResource PriceText}" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="2"
+                                    Text="Remove"
+                                    FontSize="12"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource DangerRed}"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WishlistViewModel}}, Path=RemoveFromWishlistCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" Padding="24">
+                    <Label Text="Your Wishlist is Empty" Style="{StaticResource HeadingMedium}" HorizontalOptions="Center" />
+                    <Label Text="Save your favorite smartphones here to compare or buy later."
+                           Style="{StaticResource BodyText}"
+                           HorizontalTextAlignment="Center" />
+                    <Button Text="Browse Mobiles"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding BrowseMobilesCommand}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource AccentOrange}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

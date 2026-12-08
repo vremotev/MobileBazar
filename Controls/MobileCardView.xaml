@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MobileBazar.Models"
+             x:Class="MobileBazar.Controls.MobileCardView"
+             x:DataType="models:MobilePhone">
+
+    <Border Style="{StaticResource CardBorder}" Margin="4">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnCardTapped" />
+        </Border.GestureRecognizers>
+
+        <Grid RowDefinitions="130,Auto,Auto,Auto,Auto" RowSpacing="6">
+            <!-- Image + Discount Badge -->
+            <Grid Grid.Row="0">
+                <Image Source="{Binding ImageUrl}"
+                       Aspect="AspectFit"
+                       HeightRequest="120"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
+                <Border BackgroundColor="{StaticResource AccentOrange}"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="6,2"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        IsVisible="{Binding HasDiscount}">
+                    <Label Text="{Binding DiscountBadge}"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                </Border>
+            </Grid>
+
+            <!-- Brand & Rating -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+                <Label Text="{Binding Brand}"
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextMuted}"
+                       VerticalOptions="Center" />
+                <HorizontalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="★" FontSize="12" TextColor="{StaticResource StarGold}" />
+                    <Label Text="{Binding Rating, StringFormat='{0:F1}'}"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryNavy}" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Name -->
+            <Label Grid.Row="2"
+                   Text="{Binding Name}"
+                   FontSize="14"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource PrimaryNavy}"
+                   LineBreakMode="TailTruncation"
+                   MaxLines="1" />
+
+            <!-- RAM / Storage -->
+            <Label Grid.Row="3"
+                   Text="{Binding SpecsSummary}"
+                   FontSize="11"
+                   TextColor="{StaticResource TextSecondary}"
+                   LineBreakMode="TailTruncation" />
+
+            <!-- Price -->
+            <HorizontalStackLayout Grid.Row="4" Spacing="6" VerticalOptions="Center">
+                <Label Text="{Binding FormattedPrice}"
+                       Style="{StaticResource PriceText}"
+                       FontSize="15" />
+                <Label Text="{Binding FormattedOriginalPrice}"
+                       FontSize="12"
+                       TextColor="{StaticResource TextMuted}"
+                       TextDecorations="Strikethrough"
+                       VerticalOptions="Center"
+                       IsVisible="{Binding HasDiscount}" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>
