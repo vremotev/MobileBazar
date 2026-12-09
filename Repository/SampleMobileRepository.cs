@@ -442,4 +442,19 @@ public class SampleMobileRepository : IMobileRepository
 
     public Task<List<BannerItem>> GetPromotionalBannersAsync()
         => Task.FromResult(_banners.ToList());
+
+    public Task AddMobileAsync(MobilePhone mobile)
+    {
+        mobile.MobileId = _mobiles.Count > 0 ? _mobiles.Max(m => m.MobileId) + 1 : 1;
+        _mobiles.Insert(0, mobile);
+        return Task.CompletedTask;
+    }
+
+    public Task DeleteMobileAsync(int mobileId)
+    {
+        var item = _mobiles.FirstOrDefault(m => m.MobileId == mobileId);
+        if (item is not null)
+            _mobiles.Remove(item);
+        return Task.CompletedTask;
+    }
 }

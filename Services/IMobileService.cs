@@ -11,4 +11,6 @@ public interface IMobileService
     Task<List<MobilePhone>> GetLatestMobilesAsync();
     Task<List<BrandItem>> GetPopularBrandsAsync();
     Task<List<BannerItem>> GetPromotionalBannersAsync();
+    Task AddMobileAsync(MobilePhone mobile);
+    Task DeleteMobileAsync(int mobileId);
 }

@@ -23,4 +23,6 @@ public class MobileService : IMobileService
     public Task<List<MobilePhone>> GetLatestMobilesAsync() => _repository.GetLatestMobilesAsync();
     public Task<List<BrandItem>> GetPopularBrandsAsync() => _repository.GetPopularBrandsAsync();
     public Task<List<BannerItem>> GetPromotionalBannersAsync() => _repository.GetPromotionalBannersAsync();
+    public Task AddMobileAsync(MobilePhone mobile) => _repository.AddMobileAsync(mobile);
+    public Task DeleteMobileAsync(int mobileId) => _repository.DeleteMobileAsync(mobileId);
 }

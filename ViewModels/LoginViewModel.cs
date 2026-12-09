@@ -32,7 +32,10 @@ public partial class LoginViewModel : BaseViewModel
             var (success, message) = await _authService.LoginAsync(Email, Password);
             if (success)
             {
-                await Shell.Current.GoToAsync("//MainTabs/HomePage");
+                if (_authService.CurrentUser?.Role == "Admin")
+                    await Shell.Current.GoToAsync(nameof(Views.AdminDashboardPage));
+                else
+                    await Shell.Current.GoToAsync("//MainTabs/HomePage");
             }
             else
             {
@@ -55,5 +58,27 @@ public partial class LoginViewModel : BaseViewModel
     private async Task GoToForgotPasswordAsync()
     {
         await Shell.Current.GoToAsync("ForgotPasswordPage");
+    }
+
+    [RelayCommand]
+    private async Task DemoCustomerLoginAsync()
+    {
+        Email = "customer@mobilebazar.com";
+        Password = "Demo@123";
+        await LoginAsync();
+    }
+
+    [RelayCommand]
+    private async Task DemoAdminLoginAsync()
+    {
+        Email = "admin@mobilebazar.com";
+        Password = "Admin@123";
+        await LoginAsync();
+    }
+
+    [RelayCommand]
+    private async Task ContinueAsGuestAsync()
+    {
+        await Shell.Current.GoToAsync("//MainTabs/HomePage");
     }
 }

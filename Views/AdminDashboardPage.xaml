@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileBazar.ViewModels"
+             xmlns:models="clr-namespace:MobileBazar.Models"
+             x:Class="MobileBazar.Views.AdminDashboardPage"
+             x:DataType="vm:AdminDashboardViewModel"
+             Title="Admin Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <!-- Admin Header -->
+            <Border BackgroundColor="{StaticResource PrimaryNavy}" StrokeShape="RoundRectangle 18" Padding="18">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Admin Console" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding TotalMobiles, StringFormat='{0} Smartphones in Catalog'}" FontSize="13" TextColor="#CBD5E1" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Storefront"
+                            BackgroundColor="{StaticResource AccentOrange}"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="38"
+                            Command="{Binding ViewStorefrontCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- Add New Smartphone -->
+            <Border Style="{StaticResource CardBorder}" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add New Smartphone" Style="{StaticResource HeadingMedium}" />
+
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Placeholder="Model Name (e.g. Galaxy S25)" Text="{Binding NewName}" TextColor="{StaticResource TextPrimary}" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Picker Title="Brand" ItemsSource="{Binding Brands}" SelectedItem="{Binding NewBrand}" TextColor="{StaticResource PrimaryNavy}" />
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}">
+                            <Entry Placeholder="Price ($)" Keyboard="Numeric" Text="{Binding NewPrice}" TextColor="{StaticResource TextPrimary}" />
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Placeholder="RAM (e.g. 12 GB)" Text="{Binding NewRam}" TextColor="{StaticResource TextPrimary}" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}">
+                            <Entry Placeholder="Storage (e.g. 256 GB)" Text="{Binding NewStorage}" TextColor="{StaticResource TextPrimary}" />
+                        </Border>
+                    </Grid>
+
+                    <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource DangerRed}" FontSize="12"
+                           IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+                    <Label Text="{Binding StatusMessage}" TextColor="{StaticResource SuccessGreen}" FontSize="12" FontAttributes="Bold"
+                           IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                    <Button Text="+ Add Smartphone" Style="{StaticResource PrimaryButton}" Command="{Binding AddMobileCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Inventory List -->
+            <Label Text="Manage Inventory" Style="{StaticResource HeadingMedium}" />
+
+            <CollectionView ItemsSource="{Binding Mobiles}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:MobilePhone">
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Brand}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource PrimaryNavy}" />
+                                    <Label Text="{Binding FormattedPrice}" Style="{StaticResource PriceText}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1"
+                                        Text="Delete"
+                                        FontSize="12"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource DangerRed}"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=DeleteMobileCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Logout"
+                    Style="{StaticResource OutlineButton}"
+                    BorderColor="{StaticResource DangerRed}"
+                    TextColor="{StaticResource DangerRed}"
+                    Command="{Binding LogoutCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

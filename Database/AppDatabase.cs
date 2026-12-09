@@ -24,12 +24,44 @@ public class AppDatabase
 
                 await _database.CreateTableAsync<User>();
                 await _database.CreateTableAsync<WishlistItem>();
+                await SeedDefaultUsersAsync(_database);
             }
             return _database;
         }
         finally
         {
             _initLock.Release();
+        }
+    }
+
+    private static async Task SeedDefaultUsersAsync(SQLiteAsyncConnection db)
+    {
+        var adminEmail = "admin@mobilebazar.com";
+        if (await db.Table<User>().FirstOrDefaultAsync(u => u.Email == adminEmail) is null)
+        {
+            await db.InsertAsync(new User
+            {
+                FullName = "Store Admin",
+                Email = adminEmail,
+                PhoneNumber = "+1 800 555 0100",
+                PasswordHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes("Admin@123"))),
+                Role = "Admin",
+                CreatedAt = DateTime.UtcNow
+            });
+        }
+
+        var customerEmail = "customer@mobilebazar.com";
+        if (await db.Table<User>().FirstOrDefaultAsync(u => u.Email == customerEmail) is null)
+        {
+            await db.InsertAsync(new User
+            {
+                FullName = "Demo Customer",
+                Email = customerEmail,
+                PhoneNumber = "+1 800 555 0199",
+                PasswordHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes("Demo@123"))),
+                Role = "Customer",
+                CreatedAt = DateTime.UtcNow
+            });
         }
     }
 

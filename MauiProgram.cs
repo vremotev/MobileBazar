@@ -34,6 +34,7 @@ public static class MauiProgram
         builder.Services.AddTransient<WishlistViewModel>();
         builder.Services.AddTransient<CompareViewModel>();
         builder.Services.AddTransient<ProfileViewModel>();
+        builder.Services.AddTransient<AdminDashboardViewModel>();
 
         // Views
         builder.Services.AddTransient<LoginPage>();
@@ -45,6 +46,7 @@ public static class MauiProgram
         builder.Services.AddTransient<WishlistPage>();
         builder.Services.AddTransient<ComparePage>();
         builder.Services.AddTransient<ProfilePage>();
+        builder.Services.AddTransient<AdminDashboardPage>();
 
         return builder.Build();
     }
